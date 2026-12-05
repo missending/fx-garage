@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS fx_garage_vehicles (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    owner VARCHAR(64) NOT NULL,
+    plate VARCHAR(8) NOT NULL,
+    model VARCHAR(64) NOT NULL,
+    type VARCHAR(16) NOT NULL DEFAULT 'car',
+    nickname VARCHAR(32) NULL,
+    garage VARCHAR(64) NULL,
+    state ENUM('stored', 'out', 'impounded') NOT NULL DEFAULT 'stored',
+    props JSON NULL,
+    fuel FLOAT NOT NULL DEFAULT 100,
+    body FLOAT NOT NULL DEFAULT 1000,
+    engine FLOAT NOT NULL DEFAULT 1000,
+    impound_reason VARCHAR(128) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_fx_garage_vehicles_plate (plate),
+    KEY idx_fx_garage_vehicles_owner (owner),
+    KEY idx_fx_garage_vehicles_state (state)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

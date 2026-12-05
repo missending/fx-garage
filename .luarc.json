@@ -1,0 +1,33 @@
+{
+  "runtime.version": "Lua 5.4",
+  "runtime.nonstandardSymbol": ["+=", "-=", "*=", "/=", "//=", "%=", "<<=", ">>=", "&=", "|=", "^="],
+  "diagnostics.globals": [
+    "fxkit",
+    "MySQL",
+    "Config",
+    "Schema",
+    "Garage",
+    "Server",
+    "Db",
+    "Client",
+    "Nui",
+    "Vehicle",
+    "source",
+    "exports",
+    "Citizen",
+    "promise",
+    "json",
+    "joaat",
+    "vector2",
+    "vector3",
+    "vector4",
+    "quat",
+    "LocalPlayer",
+    "GlobalState",
+    "Player",
+    "Entity"
+  ],
+  "diagnostics.disable": ["lowercase-global"],
+  "workspace.checkThirdParty": false,
+  "workspace.ignoreDir": ["docs", "tests", "web"]
+}
